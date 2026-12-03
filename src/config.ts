@@ -5,7 +5,7 @@ export interface AppConfig {
 }
 
 const config: AppConfig = {
-  apiUrl: typeof __API_URL__ !== 'undefined' ? __API_URL__ : 'http://127.0.0.1:8000',
+  apiUrl: typeof __API_URL__ !== 'undefined' ? __API_URL__ : 'https://flask-shop-api.vercel.app',
 };
 
 export default config;
