@@ -71,25 +71,25 @@ class LeftSideNavPage extends Component<any, any> {
                     <div className="collapsible-body">
                       <ul>
                         <li>
-                          <Link to="/order/pending">
+                          <Link to="/order/list?status=pending">
                             <i className="material-icons">keyboard_arrow_right</i>
                             <span>Pending</span>
                           </Link>
                         </li>
                         <li>
-                          <Link to="/order/in-progress">
+                          <Link to="/order/list?status=in-progress">
                             <i className="material-icons">keyboard_arrow_right</i>
                             <span>In progress</span>
                           </Link>
                         </li>
                         <li>
-                          <Link to="/order/delivered">
+                          <Link to="/order/list?status=delivered">
                             <i className="material-icons">keyboard_arrow_right</i>
                             <span>Delivered</span>
                           </Link>
                         </li>
                         <li>
-                          <Link to="/order/all">
+                          <Link to="/order/list">
                             <i className="material-icons">keyboard_arrow_right</i>
                             <span>All</span>
                           </Link>
