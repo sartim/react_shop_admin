@@ -8,6 +8,7 @@ import Link from "react-router-dom/es/Link";
 import {PaginationPage} from "../PaginationPage";
 import {BreadCrumbPage} from "../BreadCrumbPage";
 import {ModalPage} from "../ModalPage";
+import {orderActions} from "../../_actions";
 
 class OrderListPage extends React.Component<any, any> {
 
@@ -22,6 +23,7 @@ class OrderListPage extends React.Component<any, any> {
         Script.fab();
         this.editOrder = this.editOrder.bind(this);
         this.deleteOrder = this.deleteOrder.bind(this);
+        this.props.dispatch(orderActions.getAll());
     }
 
     editOrder(id) {

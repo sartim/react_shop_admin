@@ -40,8 +40,10 @@ class App extends React.Component<any, any> {
                         <Route path="/forgot-password" component={ForgotPasswordPage} />
                         <Route path="/register" component={RegisterPage} />
                         <PrivateRoute path="/product/list" component={ProductListPage} />
+                        <PrivateRoute path="/product/report" component={ProductListPage} />
                         <PrivateRoute path="/order/list" component={OrderListPage} />
                         <PrivateRoute path="/user/list" component={UserListPage} />
+                        <PrivateRoute path="/user/role" component={UserListPage} />
                         <PrivateRoute path="/profile" component={ProfileVieWPage}/>
                         <PrivateRoute path="/settings" component={SettingsViewPage}/>
                         <PrivateRoute path="/search" component={SearchResultsPage}/>

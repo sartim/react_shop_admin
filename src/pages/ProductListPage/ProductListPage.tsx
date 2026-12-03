@@ -76,7 +76,7 @@ class ProductListPage extends React.Component<any, any> {
                               <tr key={ product.id }>
                                 <td>{ product.id }</td>
                                 <td>{ product.name }</td>
-                                <td>{ product.category }</td>
+                                <td>{ typeof product.category === 'object' ? (product.category?.name || '') : (product.category || '') }</td>
                                 <td>{ product.items }</td>
                                 <td>{ product.created_date }</td>
                                 <td>
