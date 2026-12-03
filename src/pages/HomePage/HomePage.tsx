@@ -221,6 +221,29 @@ class HomePage extends React.Component<any, any> {
             online = online_users.items.results;
         }
 
+        const renderDelta = (current: any, previous: any, label: string) => {
+            const cur = Number(current || 0);
+            const prev = Number(previous || 0);
+            if (!prev) {
+                return (
+                    <p className="card-stats-compare" style={{ fontSize: '11px' }}>
+                        <span className="cyan-text text-lighten-5">{label}</span>
+                    </p>
+                );
+            }
+            const pct = Math.round(((cur - prev) / prev) * 100);
+            const isUp = pct >= 0;
+            return (
+                <p className="card-stats-compare" style={{ fontSize: '11px' }}>
+                    <i className="material-icons" style={{ fontSize: '14px', verticalAlign: 'middle' }}>
+                        {isUp ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
+                    </i>{' '}
+                    {Math.abs(pct)}%{' '}
+                    <span className="cyan-text text-lighten-5">{label}</span>
+                </p>
+            );
+        };
+
         return (
           <SocketProvider socket={socket}>
             <div>
@@ -238,11 +261,8 @@ class HomePage extends React.Component<any, any> {
                           <div className="card">
                             <div className="card-content light-blue white-text">
                               <p className="card-stats-title" style={{'fontSize': '12px'}}>Orders Today</p>
-                              <h4 className="card-stats-number">{orders_today}</h4>
-                              {/*<p className="card-stats-compare">*/}
-                                {/*<i className="material-icons">keyboard_arrow_up</i> 15%*/}
-                                {/*<span className="cyan text text-lighten-5">from yesterday</span>*/}
-                              {/*</p>*/}
+                              <h4 className="card-stats-number">{orders_today ?? 0}</h4>
+                              {renderDelta(orders_today, orders_yesterday, 'from yesterday')}
                             </div>
                           </div>
                         </div>
@@ -250,11 +270,7 @@ class HomePage extends React.Component<any, any> {
                           <div className="card">
                             <div className="card-content light-blue lighten-1 white-text">
                               <p className="card-stats-title" style={{'fontSize': '12px'}}>Orders Yesterday</p>
-                              <h4 className="card-stats-number">{orders_yesterday}</h4>
-                              {/*<p className="card-stats-compare">*/}
-                                {/*<i className="material-icons">keyboard_arrow_up</i> 15%*/}
-                                {/*<span className="cyan text text-lighten-5">from yesterday</span>*/}
-                              {/*</p>*/}
+                              <h4 className="card-stats-number">{orders_yesterday ?? 0}</h4>
                             </div>
                           </div>
                         </div>
@@ -262,11 +278,8 @@ class HomePage extends React.Component<any, any> {
                           <div className="card">
                             <div className="card-content light-blue white-text">
                               <p className="card-stats-title" style={{'fontSize': '12px'}}>Orders This Month</p>
-                              <h4 className="card-stats-number">{orders_this_month}</h4>
-                              {/*<p className="card-stats-compare">*/}
-                                {/*<i className="material-icons">keyboard_arrow_up</i> 70%*/}
-                                {/*<span className="red-text text-lighten-5">last month</span>*/}
-                              {/*</p>*/}
+                              <h4 className="card-stats-number">{orders_this_month ?? 0}</h4>
+                              {renderDelta(orders_this_month, orders_last_month, 'from last month')}
                             </div>
                           </div>
                         </div>
@@ -274,11 +287,7 @@ class HomePage extends React.Component<any, any> {
                           <div className="card">
                             <div className="card-content light-blue white-text">
                               <p className="card-stats-title" style={{'fontSize': '12px'}}>Orders Last Month</p>
-                              <h4 className="card-stats-number">{orders_last_month}</h4>
-                              {/*<p className="card-stats-compare">*/}
-                                {/*<i className="material-icons">keyboard_arrow_up</i> 80%*/}
-                                {/*<span className="teal-text text-lighten-5">from yesterday</span>*/}
-                              {/*</p>*/}
+                              <h4 className="card-stats-number">{orders_last_month ?? 0}</h4>
                             </div>
                           </div>
                         </div>
@@ -286,11 +295,8 @@ class HomePage extends React.Component<any, any> {
                           <div className="card">
                             <div className="card-content light-blue white-text">
                               <p className="card-stats-title" style={{'fontSize': '12px'}}>Orders This Year</p>
-                              <h4 className="card-stats-number">{orders_this_year}</h4>
-                              {/*<p className="card-stats-compare">*/}
-                                {/*<i className="material-icons">keyboard_arrow_down</i> 3%*/}
-                                {/*<span className="deep-orange-text text-lighten-5">from last month</span>*/}
-                              {/*</p>*/}
+                              <h4 className="card-stats-number">{orders_this_year ?? 0}</h4>
+                              {renderDelta(orders_this_year, orders_last_year, 'from last year')}
                             </div>
                           </div>
                         </div>
@@ -298,11 +304,7 @@ class HomePage extends React.Component<any, any> {
                           <div className="card">
                             <div className="card-content light-blue white-text">
                               <p className="card-stats-title" style={{'fontSize': '12px'}}>Orders Last Year</p>
-                              <h4 className="card-stats-number">{orders_last_year}</h4>
-                              {/*<p className="card-stats-compare">*/}
-                                {/*<i className="material-icons">keyboard_arrow_down</i> 3%*/}
-                                {/*<span className="deep-orange-text text-lighten-5">from last month</span>*/}
-                              {/*</p>*/}
+                              <h4 className="card-stats-number">{orders_last_year ?? 0}</h4>
                             </div>
                           </div>
                         </div>
