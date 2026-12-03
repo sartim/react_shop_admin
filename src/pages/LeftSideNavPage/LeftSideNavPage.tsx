@@ -13,7 +13,9 @@ class LeftSideNavPage extends Component<any, any> {
         Script.maximizeSideNav();
 
         let account = JSON.parse(localStorage.getItem('user'));
-        this.setState({account: account})
+        this.setState({account: account});
+        Script.collapse();
+        Script.toggle();
     }
 
     render() {
