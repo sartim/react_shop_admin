@@ -11,5 +11,5 @@ function getProducts() {
         method: 'GET',
         headers: authHeader()
     };
-    return fetch(`${config.apiUrl}/product/`, requestOptions).then(handleResponse);
+    return fetch(`${config.apiUrl}/api/v1/products`, requestOptions).then(handleResponse);
 }

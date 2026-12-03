@@ -13,7 +13,7 @@ function getAll() {
         method: 'GET',
         headers: authHeader()
     };
-    return fetch(`${config.apiUrl}/order/`, requestOptions).then(handleResponse);
+    return fetch(`${config.apiUrl}/api/v1/orders`, requestOptions).then(handleResponse);
 }
 
 function getById(id) {
