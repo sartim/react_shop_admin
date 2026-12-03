@@ -188,3 +188,51 @@ li.side-user-info:hover {
     width: 290px !important;
     left: 900px !important;
 }
+
+/* ==========================================================================
+   Modern UI Polish & Responsive Enhancements
+   ========================================================================== */
+body {
+  background-color: #f4f6f9;
+  color: #2c3e50;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.btn, .btn-large, .btn-small {
+  border-radius: 6px;
+  text-transform: none;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active, .btn-large:active {
+  transform: translateY(1px);
+}
+
+table.striped > tbody > tr:hover {
+  background-color: rgba(0, 152, 225, 0.06);
+  transition: background-color 0.15s ease;
+}
+
+@media only screen and (max-width: 992px) {
+  .material-tabs {
+    left: 0;
+    margin: 16px auto;
+  }
+  table.responsive-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
