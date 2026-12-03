@@ -36,7 +36,7 @@ class OrderListPage extends React.Component<any, any> {
 
     render() {
         const { orders } = this.props;
-        const all_orders = orders?.items?.results || (Array.isArray(orders?.items) ? orders.items : []);
+        const all_orders = orders?.items?.results || orders?.results || (Array.isArray(orders?.items) ? orders.items : []);
         const confirm = <button className="modal-close btn-flat" onClick={() => this.deleteOrder(this.state.id)}>Ok</button>;
         const cancel = <button className="modal-close btn-flat">Cancel</button>;
         const breadcrumbs = <Link to="/order/list" className="breadcrumb">Order List</Link>;

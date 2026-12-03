@@ -20,10 +20,7 @@ class UserListPage extends React.Component<any, any> {
     render() {
         const { users } = this.props;
 
-        let all_users;
-        if (users.items) {
-            all_users = users.items.results;
-        }
+        let all_users = users?.items?.results || users?.results || (Array.isArray(users?.items) ? users.items : []);
 
         return (
           <div>
