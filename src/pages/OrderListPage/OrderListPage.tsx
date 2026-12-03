@@ -9,6 +9,7 @@ import {PaginationPage} from "../PaginationPage";
 import {BreadCrumbPage} from "../BreadCrumbPage";
 import {ModalPage} from "../ModalPage";
 import {orderActions} from "../../_actions";
+import config from 'config';
 
 class OrderListPage extends React.Component<any, any> {
 
@@ -32,6 +33,27 @@ class OrderListPage extends React.Component<any, any> {
 
     deleteOrder(id) {
 
+    }
+
+    payWithMpesa(orderId: any) {
+        const phone = window.prompt(`Enter M-Pesa phone number (e.g. 2547XXXXXXXX) for Order #${orderId}:`);
+        if (!phone) return;
+        const amountStr = window.prompt(`Enter amount (KES) for Order #${orderId}:`, '100');
+        const amount = Number(amountStr || 100);
+        fetch(`${config.apiUrl}/api/v1/payments/mpesa/stk-push`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ order_id: orderId, phone, amount })
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'ok') {
+                    window.alert(`M-Pesa STK Push sent to ${phone} for Order #${orderId}.`);
+                } else {
+                    window.alert(`M-Pesa error: ${data.error || 'Failed to initiate STK Push'}`);
+                }
+            })
+            .catch(err => window.alert(`M-Pesa request failed: ${err.message}`));
     }
 
     render() {
@@ -74,7 +96,8 @@ class OrderListPage extends React.Component<any, any> {
                                   <td>{order.status?.name || order.status || order.status_id || '-'}</td>
                                   <td>{order.created_at || order.created_date || '-'}</td>
                                   <td>
-                                    <button className="btn-small blue" onClick={() => this.editOrder(order.id)}>View</button>
+                                    <button className="btn-small blue" style={{ marginRight: '6px' }} onClick={() => this.editOrder(order.id)}>View</button>
+                                    <button className="btn-small green" onClick={() => this.payWithMpesa(order.id)}>Pay M-Pesa</button>
                                   </td>
                                 </tr>
                               ))}
