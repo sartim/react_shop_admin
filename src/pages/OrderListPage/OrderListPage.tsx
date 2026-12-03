@@ -35,7 +35,8 @@ class OrderListPage extends React.Component<any, any> {
     }
 
     render() {
-        const { } = this.props;
+        const { orders } = this.props;
+        const all_orders = orders?.items?.results || (Array.isArray(orders?.items) ? orders.items : []);
         const confirm = <button className="modal-close btn-flat" onClick={() => this.deleteOrder(this.state.id)}>Ok</button>;
         const cancel = <button className="modal-close btn-flat">Cancel</button>;
         const breadcrumbs = <Link to="/order/list" className="breadcrumb">Order List</Link>;
@@ -65,7 +66,18 @@ class OrderListPage extends React.Component<any, any> {
                               </tr>
                             </thead>
                             <tbody>
-
+                              {all_orders.map((order: any) => (
+                                <tr key={order.id}>
+                                  <td>{order.id}</td>
+                                  <td>{order.items?.length ? order.items.map((i: any) => i.product?.name || i.product_id).join(', ') : `Order #${order.id}`}</td>
+                                  <td>{order.category?.name || order.category || '-'}</td>
+                                  <td>{order.status?.name || order.status || order.status_id || '-'}</td>
+                                  <td>{order.created_at || order.created_date || '-'}</td>
+                                  <td>
+                                    <button className="btn-small blue" onClick={() => this.editOrder(order.id)}>View</button>
+                                  </td>
+                                </tr>
+                              ))}
                             </tbody>
                           </table>
                         </div>
@@ -80,9 +92,9 @@ class OrderListPage extends React.Component<any, any> {
 }
 
 function mapStateToProps(state) {
-    const { } = state;
+    const { orders } = state;
 
-    return { };
+    return { orders };
 }
 
 const connectedOrderListPage = connect(mapStateToProps)(OrderListPage);
