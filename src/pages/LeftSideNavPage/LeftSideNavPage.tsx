@@ -21,7 +21,7 @@ class LeftSideNavPage extends Component<any, any> {
 
         let user_name;
         if (account) {
-            user_name = account.user.username;
+            user_name = account.user?.username || account.user?.email || account.username || '';
         }
 
         return (

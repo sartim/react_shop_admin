@@ -20,7 +20,7 @@ function login(email, password) {
         body: JSON.stringify({ email, password })
     };
 
-    return fetch(`${config.apiUrl}/api/v1/generate/jwt/`, requestOptions)
+    return fetch(`${config.apiUrl}/api/v1/auth/generate-jwt`, requestOptions)
         .then(handleResponse)
         .then(user => {
             // login successful if there's a jwt token in the response

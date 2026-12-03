@@ -106,7 +106,7 @@ class Header extends Component<any, any> {
                      </li>
                      <li>
                        <a href="#" className="grey-text text-darken-1">
-                         <i className="material-icons">settings</i> </a>
+                         <i className="material-icons">settings</i> Settings</a>
                      </li>
                      <li>
                        <a href="#" className="grey-text text-darken-1">
@@ -125,7 +125,7 @@ class Header extends Component<any, any> {
                    </ul>
                  </li>
                  <li>
-                    <a href="javascript:void(0);" data-target="slide-out" onClick={this.toggleRightSideNav} className="sidenav-trigger chat-collapse">
+                    <a href="#!" data-target="slide-out" onClick={this.toggleRightSideNav} className="sidenav-trigger chat-collapse">
                       <i className="material-icons">format_indent_increase</i>
                     </a>
                  </li>

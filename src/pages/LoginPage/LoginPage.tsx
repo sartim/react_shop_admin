@@ -80,8 +80,10 @@ class LoginPage extends React.Component<any, any> {
                       </div>
                       <div className="row">
                         <div className="col s12 m12 l12 ml-2 mt-3">
-                          <input type="checkbox" id="remember-me" />
-                          {/*<label htmlFor="remember-me">Remember me</label>*/}
+                          <label htmlFor="remember-me">
+                            <input type="checkbox" id="remember-me" />
+                            <span>Remember me</span>
+                          </label>
                         </div>
                       </div>
                       <div className="row">
