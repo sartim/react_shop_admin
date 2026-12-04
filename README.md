@@ -46,3 +46,17 @@ Make sure to create .env file using the .env.example
 email: `demo@mail.com`
 
 password: `qwertytrewq`
+
+## M-PESA STK Push Payment Flow
+
+1. Admin opens **Order List** (`/order/list`) and clicks **Pay M-Pesa** on an eligible (`UNPAID`, non-cancelled) order.
+2. Frontend validates the Kenyan phone number (`07XXXXXXXX`, `01XXXXXXXX`, `2547XXXXXXXX`, `+2547XXXXXXXX`) and shows a confirmation step.
+3. Frontend calls `POST /api/v1/payments/mpesa/stk-push` with JWT auth; the backend computes the authoritative order total in KES, creates a `PENDING` `PaymentTransaction`, and invokes `mpesa-sdk`.
+4. Safaricom Daraja posts the result to `POST /api/v1/payments/mpesa/callback`, which reconciles `PaymentTransaction` (`SUCCESSFUL`, `FAILED`, `CANCELLED`, `TIMED_OUT`) and updates `Order.payment_status` atomically.
+5. Admin can click **Refresh Payment Status** (`GET /api/v1/orders/<id>/payments`) to view transaction references, masked phone numbers, and M-PESA receipt numbers.
+
+### Running Tests & Build
+```sh
+npm test -- --run
+npm run build:prod
+```

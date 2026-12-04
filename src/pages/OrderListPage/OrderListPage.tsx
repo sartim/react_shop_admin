@@ -9,13 +9,25 @@ import {PaginationPage} from "../PaginationPage";
 import {BreadCrumbPage} from "../BreadCrumbPage";
 import {ModalPage} from "../ModalPage";
 import {orderActions} from "../../_actions";
-import config from 'config';
+import {orderService} from "../../_services";
+
+const KENYAN_PHONE_RE = /^(?:\+?254|0)(7\d{8}|1\d{8})$/;
 
 class OrderListPage extends React.Component<any, any> {
 
     constructor(props) {
         super(props);
-        this.state = {};
+        this.state = {
+            selectedOrder: null,
+            phone: '',
+            phoneError: '',
+            confirmStep: false,
+            submitting: false,
+            paymentError: '',
+            transactions: [],
+            paymentStatus: null,
+            loadingPayments: false,
+        };
     }
     componentDidMount() {
         // Add important scripts for layout
@@ -35,25 +47,71 @@ class OrderListPage extends React.Component<any, any> {
 
     }
 
-    payWithMpesa(orderId: any) {
-        const phone = window.prompt(`Enter M-Pesa phone number (e.g. 2547XXXXXXXX) for Order #${orderId}:`);
-        if (!phone) return;
-        const amountStr = window.prompt(`Enter amount (KES) for Order #${orderId}:`, '100');
-        const amount = Number(amountStr || 100);
-        fetch(`${config.apiUrl}/api/v1/payments/mpesa/stk-push`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ order_id: orderId, phone, amount })
-        })
-            .then(res => res.json())
-            .then(data => {
-                if (data.status === 'ok') {
-                    window.alert(`M-Pesa STK Push sent to ${phone} for Order #${orderId}.`);
-                } else {
-                    window.alert(`M-Pesa error: ${data.error || 'Failed to initiate STK Push'}`);
-                }
+    openPaymentPanel(order: any) {
+        this.setState({
+            selectedOrder: order,
+            phone: '',
+            phoneError: '',
+            confirmStep: false,
+            submitting: false,
+            paymentError: '',
+            transactions: [],
+            paymentStatus: order.payment_status || 'UNPAID',
+        });
+        this.refreshPayments(order.id);
+    }
+
+    closePaymentPanel() {
+        this.setState({ selectedOrder: null, confirmStep: false, paymentError: '', phoneError: '' });
+    }
+
+    refreshPayments(orderId: number) {
+        this.setState({ loadingPayments: true });
+        orderService.getOrderPayments(orderId)
+            .then((res: any) => {
+                this.setState({
+                    loadingPayments: false,
+                    paymentStatus: res.payment_status || 'UNPAID',
+                    transactions: res.transactions || [],
+                });
             })
-            .catch(err => window.alert(`M-Pesa request failed: ${err.message}`));
+            .catch((err: any) => {
+                this.setState({
+                    loadingPayments: false,
+                    paymentError: err?.toString() || 'Failed to load payment status',
+                });
+            });
+    }
+
+    validateAndConfirm() {
+        const cleaned = (this.state.phone || '').replace(/[\s\-()]/g, '');
+        if (!KENYAN_PHONE_RE.test(cleaned)) {
+            this.setState({ phoneError: 'Enter a valid Kenyan number (e.g. 0712345678 or 254712345678).' });
+            return;
+        }
+        this.setState({ phoneError: '', confirmStep: true });
+    }
+
+    submitMpesaPayment() {
+        const { selectedOrder, phone } = this.state;
+        if (!selectedOrder) return;
+        this.setState({ submitting: true, paymentError: '' });
+        orderService.initiateMpesaPayment(selectedOrder.id, phone)
+            .then((res: any) => {
+                const tx = res.transaction;
+                this.setState((prev: any) => ({
+                    submitting: false,
+                    confirmStep: false,
+                    transactions: tx ? [tx, ...prev.transactions.filter((t: any) => t.id !== tx.id)] : prev.transactions,
+                }));
+            })
+            .catch((err: any) => {
+                this.setState({
+                    submitting: false,
+                    confirmStep: false,
+                    paymentError: err?.toString() || 'Failed to initiate M-Pesa STK Push',
+                });
+            });
     }
 
     render() {
@@ -88,21 +146,115 @@ class OrderListPage extends React.Component<any, any> {
                               </tr>
                             </thead>
                             <tbody>
-                              {all_orders.map((order: any) => (
+                              {all_orders.map((order: any) => {
+                                const isPaid = order.payment_status === 'PAID';
+                                const isCancelled = String(order.status?.name || order.status || '').toUpperCase() === 'CANCELLED';
+                                const eligible = !isPaid && !isCancelled;
+                                return (
                                 <tr key={order.id}>
                                   <td>{order.id}</td>
                                   <td>{order.items?.length ? order.items.map((i: any) => i.product?.name || i.product_id).join(', ') : `Order #${order.id}`}</td>
                                   <td>{order.category?.name || order.category || '-'}</td>
-                                  <td>{order.status?.name || order.status || order.status_id || '-'}</td>
+                                  <td>
+                                    {order.status?.name || order.status || order.status_id || '-'}
+                                    <span className={`new badge ${isPaid ? 'green' : 'orange'}`} data-badge-caption="">
+                                      {order.payment_status || 'UNPAID'}
+                                    </span>
+                                  </td>
                                   <td>{order.created_at || order.created_date || '-'}</td>
                                   <td>
-                                    <button className="btn-small blue" style={{ marginRight: '6px' }} onClick={() => this.editOrder(order.id)}>View</button>
-                                    <button className="btn-small green" onClick={() => this.payWithMpesa(order.id)}>Pay M-Pesa</button>
+                                    <button className="btn-small blue" style={{ marginRight: '6px' }} onClick={() => this.openPaymentPanel(order)}>Details</button>
+                                    {eligible && (
+                                      <button className="btn-small green" onClick={() => this.openPaymentPanel(order)}>Pay M-Pesa</button>
+                                    )}
                                   </td>
                                 </tr>
-                              ))}
+                                );
+                              })}
                             </tbody>
                           </table>
+                          {this.state.selectedOrder && (
+                            <div className="card" style={{ marginTop: '24px' }}>
+                              <div className="card-content">
+                                <span className="card-title">
+                                  Order #{this.state.selectedOrder.id} — M-Pesa Payment ({this.state.paymentStatus})
+                                </span>
+                                <p>
+                                  <strong>Amount:</strong> KES {this.state.selectedOrder.order_total || 'Computed on server'}
+                                </p>
+                                {this.state.paymentError && (
+                                  <div className="card-panel red lighten-4 red-text text-darken-4" style={{ padding: '10px', marginTop: '10px' }}>
+                                    {this.state.paymentError}
+                                  </div>
+                                )}
+                                {this.state.paymentStatus !== 'PAID' && (
+                                  <div style={{ marginTop: '16px' }}>
+                                    <div className="input-field">
+                                      <input
+                                        id="mpesa-phone"
+                                        type="text"
+                                        placeholder="e.g. 0712345678 or 254712345678"
+                                        value={this.state.phone}
+                                        disabled={this.state.submitting || this.state.confirmStep}
+                                        onChange={(e) => this.setState({ phone: e.target.value, phoneError: '' })}
+                                      />
+                                      {this.state.phoneError && (
+                                        <span className="red-text">{this.state.phoneError}</span>
+                                      )}
+                                    </div>
+                                    {!this.state.confirmStep ? (
+                                      <button className="btn green" onClick={() => this.validateAndConfirm()}>
+                                        Continue to Confirm
+                                      </button>
+                                    ) : (
+                                      <div>
+                                        <p>Send STK Push to <strong>{this.state.phone}</strong>?</p>
+                                        <button
+                                          className="btn green"
+                                          style={{ marginRight: '8px' }}
+                                          disabled={this.state.submitting}
+                                          onClick={() => this.submitMpesaPayment()}
+                                        >
+                                          {this.state.submitting ? 'Sending STK Push...' : 'Confirm & Send STK Push'}
+                                        </button>
+                                        <button
+                                          className="btn-flat"
+                                          disabled={this.state.submitting}
+                                          onClick={() => this.setState({ confirmStep: false })}
+                                        >
+                                          Back
+                                        </button>
+                                      </div>
+                                    )}
+                                  </div>
+                                )}
+                                <div style={{ marginTop: '20px' }}>
+                                  <button
+                                    className="btn-small blue lighten-1"
+                                    disabled={this.state.loadingPayments}
+                                    onClick={() => this.refreshPayments(this.state.selectedOrder.id)}
+                                  >
+                                    {this.state.loadingPayments ? 'Refreshing...' : 'Refresh Payment Status'}
+                                  </button>
+                                  <button className="btn-flat right" onClick={() => this.closePaymentPanel()}>
+                                    Close
+                                  </button>
+                                </div>
+                                {this.state.transactions.length > 0 && (
+                                  <ul className="collection" style={{ marginTop: '16px' }}>
+                                    {this.state.transactions.map((tx: any) => (
+                                      <li key={tx.id} className="collection-item">
+                                        <strong>{tx.status}</strong> — KES {tx.amount} ({tx.phone_number})
+                                        {tx.mpesa_receipt_number && <span> | Receipt: <strong>{tx.mpesa_receipt_number}</strong></span>}
+                                        {tx.checkout_request_id && <div className="grey-text" style={{ fontSize: '12px' }}>Ref: {tx.checkout_request_id}</div>}
+                                        {tx.result_desc && <div className="grey-text" style={{ fontSize: '12px' }}>{tx.result_desc}</div>}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
