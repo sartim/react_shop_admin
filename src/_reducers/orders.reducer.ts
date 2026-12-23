@@ -5,13 +5,13 @@ export function order(state: any = {}, action) {
         case orderConstants.GET_REQUEST:
             return {};
         case orderConstants.GET_SUCCESS:
-            return action.product;
+            return action.order || action.product;
         case orderConstants.GET_FAILURE:
             return {};
         case orderConstants.GET_ALL_REQUEST:
             return {loading: true};
         case orderConstants.GET_ALL_SUCCESS:
-            return {items: action.products};
+            return {items: action.order || action.products};
         case orderConstants.GET_ALL_FAILURE:
             return {error: action.error};
         case orderConstants.DELETE_REQUEST:

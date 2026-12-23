@@ -267,7 +267,7 @@ class OrderListPage extends React.Component<any, any> {
 }
 
 function mapStateToProps(state) {
-    const { orders } = state;
+    const orders = state.orders || state.order || {};
 
     return { orders };
 }
