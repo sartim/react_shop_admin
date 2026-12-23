@@ -12,7 +12,9 @@ import {ProfileVieWPage} from "../pages/ProfileViewPage";
 import {SettingsViewPage} from "../pages/SettingsViewPage";
 import {SearchResultsPage} from "../pages/SearchResultsPage";
 import {ProductListPage} from "../pages/ProductListPage";
+import {ProductReportPage} from "../pages/ProductReportPage/ProductReportPage";
 import {OrderListPage} from "../pages/OrderListPage/OrderListPage";
+import {UserRolePage} from "../pages/UserRolePage/UserRolePage";
 import {ForgotPasswordPage} from "../pages/ForgotPasswordPage";
 
 class App extends React.Component<any, any> {
@@ -40,10 +42,10 @@ class App extends React.Component<any, any> {
                         <Route path="/forgot-password" component={ForgotPasswordPage} />
                         <Route path="/register" component={RegisterPage} />
                         <PrivateRoute path="/product/list" component={ProductListPage} />
-                        <PrivateRoute path="/product/report" component={ProductListPage} />
+                        <PrivateRoute path="/product/report" component={ProductReportPage} />
                         <PrivateRoute path="/order/list" component={OrderListPage} />
                         <PrivateRoute path="/user/list" component={UserListPage} />
-                        <PrivateRoute path="/user/role" component={UserListPage} />
+                        <PrivateRoute path="/user/role" component={UserRolePage} />
                         <PrivateRoute path="/profile" component={ProfileVieWPage}/>
                         <PrivateRoute path="/settings" component={SettingsViewPage}/>
                         <PrivateRoute path="/search" component={SearchResultsPage}/>
