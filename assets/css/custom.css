@@ -261,3 +261,8 @@ table.striped > tbody > tr:hover {
   flex-direction: column;
   justify-content: space-between;
 }
+
+/* Prevent floating action button from overlapping bottom content */
+#content {
+  padding-bottom: 84px;
+}

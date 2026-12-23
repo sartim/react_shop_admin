@@ -4,7 +4,7 @@ import LeftSideNavPage from '../LeftSideNavPage/LeftSideNavPage'
 import Header from '../HeaderPage/HeaderPage'
 import Script from "../../_helpers/script";
 import { FabPage } from "../FabPage";
-import Link from "react-router-dom/es/Link";
+import { Link } from "react-router-dom";
 import {PaginationPage} from "../PaginationPage";
 import {BreadCrumbPage} from "../BreadCrumbPage";
 import {ModalPage} from "../ModalPage";
