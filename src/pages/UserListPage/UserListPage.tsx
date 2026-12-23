@@ -56,9 +56,9 @@ class UserListPage extends React.Component<any, any> {
                                         { all_users.map((user, index) =>
                                         <tr key={ user.id }>
                                           <td>{ user.id }</td>
-                                          <td>{ user.name }</td>
+                                          <td>{ [user.first_name, user.last_name].filter(Boolean).join(' ') || user.name || '—' }</td>
                                           <td>{ user.email }</td>
-                                          <td>{ user.phone_number }</td>
+                                          <td>{ user.phone || user.phone_number || '—' }</td>
                                         </tr>
                                         )}
                                     </tbody>

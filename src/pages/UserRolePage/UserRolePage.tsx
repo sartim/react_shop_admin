@@ -28,9 +28,12 @@ class UserRolePage extends React.Component<any, any> {
     const roleCounts: Record<string, number> = {};
     allUsers.forEach((u: any) => {
       const roles = Array.isArray(u.roles) && u.roles.length > 0
-        ? u.roles.map((r: any) => (typeof r === 'object' ? r.name : r))
-        : ['STANDARD'];
-      roles.forEach((roleName: string) => {
+        ? u.roles
+            .map((r: any) => (typeof r === 'object' ? (r?.name || r?.role?.name || '') : String(r || '')))
+            .filter(Boolean)
+        : [];
+      const finalRoles = roles.length > 0 ? roles : ['STANDARD'];
+      finalRoles.forEach((roleName: string) => {
         roleCounts[roleName] = (roleCounts[roleName] || 0) + 1;
       });
     });
@@ -83,10 +86,13 @@ class UserRolePage extends React.Component<any, any> {
                               [u.first_name, u.last_name].filter(Boolean).join(' ') ||
                               u.username ||
                               '—';
-                            const roles =
+                            const roleNames =
                               Array.isArray(u.roles) && u.roles.length > 0
-                                ? u.roles.map((r: any) => (typeof r === 'object' ? r.name : r)).join(', ')
-                                : 'STANDARD';
+                                ? u.roles
+                                    .map((r: any) => (typeof r === 'object' ? (r?.name || r?.role?.name || '') : String(r || '')))
+                                    .filter(Boolean)
+                                : [];
+                            const roles = roleNames.length > 0 ? roleNames.join(', ') : 'STANDARD';
                             return (
                               <tr key={u.id}>
                                 <td>{fullName}</td>
