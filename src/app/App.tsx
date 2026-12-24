@@ -14,6 +14,7 @@ import {SearchResultsPage} from "../pages/SearchResultsPage";
 import {ProductListPage} from "../pages/ProductListPage";
 import {ProductReportPage} from "../pages/ProductReportPage/ProductReportPage";
 import {OrderListPage} from "../pages/OrderListPage/OrderListPage";
+import {PaymentsPage} from "../pages/PaymentsPage/PaymentsPage";
 import {UserRolePage} from "../pages/UserRolePage/UserRolePage";
 import {ForgotPasswordPage} from "../pages/ForgotPasswordPage";
 
@@ -44,6 +45,7 @@ class App extends React.Component<any, any> {
                         <PrivateRoute path="/product/list" component={ProductListPage} />
                         <PrivateRoute path="/product/report" component={ProductReportPage} />
                         <PrivateRoute path="/order/list" component={OrderListPage} />
+                        <PrivateRoute path="/payments" component={PaymentsPage} />
                         <PrivateRoute path="/user/list" component={UserListPage} />
                         <PrivateRoute path="/user/role" component={UserRolePage} />
                         <PrivateRoute path="/profile" component={ProfileVieWPage}/>

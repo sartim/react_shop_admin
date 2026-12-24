@@ -96,6 +96,12 @@ class LeftSideNavPage extends Component<any, any> {
                             <span>All</span>
                           </Link>
                         </li>
+                        <li>
+                          <Link to="/payments">
+                            <i className="material-icons">keyboard_arrow_right</i>
+                            <span>Payments Ledger</span>
+                          </Link>
+                        </li>
                       </ul>
                     </div>
                   </li>
